@@ -11,6 +11,7 @@ import DurationDemo from "../../../components/docs/DurationDemo.astro";
 import FrameworkTabs from "../../../components/docs/FrameworkTabs.astro";
 import thresholdReact from "../../../snippets/timing/downloads-chart.jsx?raw";
 import thresholdVue from "../../../snippets/timing/downloads-chart.vue?raw";
+import thresholdSvelte from "../../../snippets/timing/downloads-chart.svelte?raw";
 import thresholdAstro from "../../../snippets/timing/downloads-chart.astro?raw";
 import thresholdJs from "../../../snippets/timing/downloads-chart.js?raw";
 
@@ -43,11 +44,12 @@ Keep `delay` below about 300 milliseconds. A long delay makes content appear lat
 <FrameworkTabs
   react={thresholdReact}
   vue={thresholdVue}
+  svelte={thresholdSvelte}
   astro={thresholdAstro}
   js={thresholdJs}
 />
 
-A change to `threshold` applies immediately in React, Vue and Astro. A change to `duration` or `delay` applies at the next reveal.
+A change to `threshold` applies immediately in React, Vue, Svelte and Astro. A change to `duration` or `delay` applies at the next reveal.
 
 ### Tall elements and small scroll containers
 
@@ -58,7 +60,7 @@ Keep the default threshold for tall elements and for [long cascades](/guides/lis
 
 ### The start state moves the box of `reveal()`
 
-React, Vue and Astro hide a waiting element with CSS at its resting position. They create the entrance at the reveal, so the start state does not change the box that the viewport check uses.
+React, Vue, Svelte and Astro hide a waiting element with CSS at its resting position. They create the entrance at the reveal, so the start state does not change the box that the viewport check uses.
 
 `reveal()` of the JavaScript API holds a waiting element at the first keyframe of a paused entrance. A [start state](/guides/entrances/) with `opacity: 0`, such as each side, waits at the resting position of the element. Other start states and [your own keyframes](/guides/keyframes/) wait at their first keyframe. Their offset, scale and rotation change the box that the viewport check uses. For example, with the start state `{ y: 80 }`, the element waits 80 pixels lower, so it reveals later.
 

@@ -6,7 +6,7 @@ sidebar:
   label: Options
 ---
 
-All packages use the same options, with the same default values. In React, Vue and Astro, an option is a prop of `Reveal` and `Cascade`. Some options are not available in all APIs. See [Where you can use each option](#where-you-can-use-each-option). The React hooks, the Vue directives and the core functions take the options as an object.
+All packages use the same options, with the same default values. In React, Vue, Svelte and Astro, an option is a prop of `Reveal` and `Cascade`. Some options are not available in all APIs. See [Where you can use each option](#where-you-can-use-each-option). The React hooks, the Vue directives and the core functions take the options as an object. The Svelte attachments take a function that returns the options.
 
 ## Summary
 
@@ -28,15 +28,17 @@ All packages use the same options, with the same default values. In React, Vue a
 - `interval` works with the cascade APIs:
   - React: `Cascade` and `useCascade`.
   - Vue: `Cascade` and `v-cascade`.
+  - Svelte: `Cascade` and the `cascade` attachment.
   - Astro: `Cascade`.
   - JavaScript: `cascade()`.
-- `when` works with all APIs of React, Vue and Astro. JavaScript does not have it.
+- `when` works with all APIs of React, Vue, Svelte and Astro. JavaScript does not have it.
 - `onReveal` has these limits:
   - React: all APIs.
   - Vue: `v-reveal` and `v-cascade`. The components emit a `reveal` event.
+  - Svelte: all APIs.
   - Astro: not available. Listen to `reveal` events.
   - JavaScript: not available.
-- `as` works with `Reveal` and `Cascade` in React, Vue and Astro.
+- `as` works with `Reveal` and `Cascade` in React, Vue, Svelte and Astro.
 
 ## Entrance options
 
@@ -88,7 +90,7 @@ If the viewport is too small to show this fraction of the element, the element r
 
 The time between the entrances of two [direct element children](/guides/lists/#reveal-the-items-one-after-the-other), in milliseconds. The child at position `index` waits `delay + index * interval`. A negative value starts each later child further into its entrance.
 
-Only `Cascade`, `useCascade`, `v-cascade` and `cascade()` accept `interval`.
+Only `Cascade`, `useCascade`, `v-cascade`, the Svelte `cascade` attachment and `cascade()` accept `interval`.
 
 ## Control options
 
@@ -122,3 +124,5 @@ Runs [one time for each reveal](/guides/reveal-events/), when the reveal starts.
 Sets the tag that `Reveal` and `Cascade` render, for example `"section"` or `"ul"`. The other attributes of the component go to this tag.
 
 In Astro, `as` cannot be a document tag (`html`, `head` or `body`), a table part (such as `tr` or `td`) or a tag that exists only in SVG. The HTML parser moves these tags out of the [custom element](https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_custom_elements).
+
+For the tags that Svelte accepts, see [Svelte API](/reference/svelte/#reveal).

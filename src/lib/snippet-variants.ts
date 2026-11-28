@@ -1,4 +1,4 @@
-export type Framework = "react" | "vue" | "astro" | "js";
+export type Framework = "react" | "vue" | "svelte" | "astro" | "js";
 
 export interface SnippetVariant {
   value: string;

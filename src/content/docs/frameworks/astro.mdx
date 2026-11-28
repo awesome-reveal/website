@@ -2,7 +2,7 @@
 title: Astro scroll animations without hydration
 description: "Add scroll animations to Astro with no client directive: where to place Reveal, and how it works with ClientRouter, transition:persist, server islands and CSP."
 sidebar:
-  order: 5
+  order: 7
   label: Astro
 ---
 
@@ -119,6 +119,6 @@ Astro adds the `security.csp` policy only to the build. To check a policy, use `
 
 With the default `build.inlineStylesheets: 'auto'`, Astro puts a stylesheet smaller than 4 kB in a `<style>` element. If your policy blocks the package stylesheet, the content does not hide before the reveal, and the `awesome-reveal` element changes the layout.
 
-## React or Vue islands
+## React, Vue or Svelte islands
 
-`@awesome-reveal/astro` animates Astro markup. Inside a React or Vue island, use the package of that framework. See [React or Vue in Astro](/frameworks/react-vue-astro/).
+`@awesome-reveal/astro` animates Astro markup. Inside a React, Vue or Svelte island, use the package of that framework. See [React, Vue or Svelte in Astro](/frameworks/react-vue-astro/).

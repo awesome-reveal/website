@@ -17,7 +17,7 @@ Where to find the facts:
 
 A claim about the behavior of a waiting or revealing element is true only for one code path. Name the path in the docs, for example "In the JavaScript API", and check the claim in that path:
 
-- **React, Vue and Astro**: `createStore` in `packages/core/src/adapter.ts`. The `reveal.css` of each package hides a waiting element with opacity only, at its resting position. The store creates the entrance at the reveal.
+- **React, Vue, Svelte and Astro**: `createStore` in `packages/core/src/adapter.ts`. The `reveal.css` of each package hides a waiting element with opacity only, at its resting position. The store creates the entrance at the reveal.
 - **`reveal()`**: `packages/core/src/reveal.ts`. It creates a paused entrance before it observes the element, so the element waits at the first keyframe, and the observer measures the box of the element at that keyframe. `entrance()` in `animation.ts` puts a start state with `opacity: 0` and a movement at rest in the first keyframe. A start state with `x`, `y`, `scale` or `rotate` and no `opacity: 0` moves the box. Own `keyframes` move it when the first keyframe has a transform.
 - **`cascade()`**: `packages/core/src/reveal.ts`. It observes the container, but `entrances()` in `animation.ts` animates the direct children. The start state of a child does not move the box of the container.
 

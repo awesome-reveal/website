@@ -13,7 +13,8 @@ export interface OgImage {
   alt: string;
 }
 
-const tagline = "Scroll reveal animations for React, Vue, Astro and JavaScript";
+const tagline =
+  "Scroll reveal animations for React, Vue, Svelte, Astro and JavaScript";
 
 const createOgImage = (slug: string, card: OgCard, alt = card.title) => ({
   slug: `${slug}.${getOgImageHash(card)}`,

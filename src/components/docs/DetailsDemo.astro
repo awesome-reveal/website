@@ -3,6 +3,7 @@ import { Reveal } from "@awesome-reveal/astro";
 import astro from "../../snippets/manual-control/details-toggle.astro?raw";
 import react from "../../snippets/manual-control/details-toggle.jsx?raw";
 import vue from "../../snippets/manual-control/details-toggle.vue?raw";
+import svelte from "../../snippets/manual-control/details-toggle.svelte?raw";
 import DemoFrame from "./DemoFrame.astro";
 import FrameworkTabs from "./FrameworkTabs.astro";
 
@@ -32,7 +33,13 @@ const { id, title } = Astro.props;
       from={{ opacity: 0 }}
     />
   </div>
-  <FrameworkTabs slot="code" react={react} vue={vue} astro={astro} />
+  <FrameworkTabs
+    slot="code"
+    react={react}
+    vue={vue}
+    svelte={svelte}
+    astro={astro}
+  />
 </DemoFrame>
 
 <script>

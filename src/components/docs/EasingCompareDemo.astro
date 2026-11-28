@@ -4,6 +4,7 @@ import astro from "../../snippets/keyframes/spring-card.astro?raw";
 import js from "../../snippets/keyframes/spring-card.js?raw";
 import react from "../../snippets/keyframes/spring-card.jsx?raw";
 import vue from "../../snippets/keyframes/spring-card.vue?raw";
+import svelte from "../../snippets/keyframes/spring-card.svelte?raw";
 import DemoFrame from "./DemoFrame.astro";
 import FrameworkTabs from "./FrameworkTabs.astro";
 
@@ -108,7 +109,14 @@ const easings = [
       </li>
     ))}
   </ul>
-  <FrameworkTabs slot="code" react={react} vue={vue} astro={astro} js={js} />
+  <FrameworkTabs
+    slot="code"
+    react={react}
+    vue={vue}
+    svelte={svelte}
+    astro={astro}
+    js={js}
+  />
 </DemoFrame>
 
 <script>

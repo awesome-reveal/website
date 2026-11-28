@@ -12,7 +12,7 @@ An entrance is decorative motion. All content must work without it. Awesome Reve
 
 If the user asks for [reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion), all the content shows immediately, with no animation and no delay:
 
-- In React, Vue and Astro, the stylesheet does not hide the content, and the package reveals each element when it attaches it.
+- In React, Vue, Svelte and Astro, the stylesheet does not hide the content, and the package reveals each element when it attaches it.
 - In the JavaScript API, `reveal()` and `cascade()` create no animations.
 
 If the preference changes to reduced motion while the page is open, core cancels the waiting and the running entrances, and the content shows. For reduced motion and `when`, see [Hide the content](/guides/manual-control/#hide-the-content). For `onReveal` and the `reveal` event with reduced motion, see [Run code when the reveal starts](/guides/reveal-events/#run-code-when-the-reveal-starts).
@@ -25,9 +25,9 @@ Focus in a waiting element reveals it immediately, with no entrance. Thus a keyb
 
 Focus during the [delay](/guides/timing/#delay-the-entrance) or the entrance finishes the entrance immediately. In a cascade, focus in the container also finishes the entrances of the children that wait for their interval.
 
-In React, Vue and Astro, server markup also shows while focus is in it, before the script attaches it. See [The 5 second hold](/concepts/server-rendering/#the-5-second-hold).
+In React, Vue, Svelte and Astro, server markup also shows while focus is in it, before the script attaches it. See [The 5 second hold](/concepts/server-rendering/#the-5-second-hold).
 
-In React, Vue and Astro, focus does not reveal an element while `when` is `false`.
+In React, Vue, Svelte and Astro, focus does not reveal an element while `when` is `false`.
 
 ## Screen readers
 
@@ -39,7 +39,7 @@ To hide content from all users, see [Hide the content](/guides/manual-control/#h
 
 Waiting content shows in print:
 
-- In React, Vue and Astro, the stylesheet hides content only on screens.
+- In React, Vue, Svelte and Astro, the stylesheet hides content only on screens.
 - In the JavaScript API, core moves each waiting entrance to its end before the print. After the print, the entrance waits again.
 
 Core uses the [`beforeprint`](https://developer.mozilla.org/en-US/docs/Web/API/Window/beforeprint_event) and [`afterprint`](https://developer.mozilla.org/en-US/docs/Web/API/Window/afterprint_event) events. The print emulation in developer tools does not fire these events. To test the JavaScript API, open the print preview of your browser.

@@ -13,6 +13,12 @@ const { install = false, selected = "", ...snippets } = Astro.props;
 const frameworks = [
   { key: "react", label: "React", pkg: "@awesome-reveal/react", lang: "jsx" },
   { key: "vue", label: "Vue", pkg: "@awesome-reveal/vue", lang: "vue" },
+  {
+    key: "svelte",
+    label: "Svelte",
+    pkg: "@awesome-reveal/svelte",
+    lang: "svelte",
+  },
   { key: "astro", label: "Astro", pkg: "@awesome-reveal/astro", lang: "astro" },
   { key: "js", label: "JavaScript", pkg: "@awesome-reveal/core", lang: "js" },
 ] as const;

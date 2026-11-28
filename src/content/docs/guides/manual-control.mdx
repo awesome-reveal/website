@@ -8,7 +8,7 @@ sidebar:
 
 import DetailsDemo from "../../../components/docs/DetailsDemo.astro";
 
-By default, the viewport controls the entrance. The [`when`](/reference/options/#when) option of React, Vue and Astro gives the control to your own state. `@awesome-reveal/core` does not have `when`.
+By default, the viewport controls the entrance. The [`when`](/reference/options/#when) option of React, Vue, Svelte and Astro gives the control to your own state. `@awesome-reveal/core` does not have `when`.
 
 ## Reveal from your state
 
@@ -38,7 +38,7 @@ For focus in an element with `when` set to `false`, see [Accessibility](/concept
 
 ## Play clipped content by hand
 
-If an ancestor with `overflow` clips the element fully, the element does not reveal. An example is a carousel slide that its track clips. In React, Vue and Astro, set `when` to `true` when the slide becomes visible.
+If an ancestor with `overflow` clips the element fully, the element does not reveal. An example is a carousel slide that its track clips. In React, Vue, Svelte and Astro, set `when` to `true` when the slide becomes visible.
 
 `@awesome-reveal/core` has no manual trigger. To play a waiting entrance, play the paused animations of the element:
 
