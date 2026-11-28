@@ -11,10 +11,12 @@ import LettersDemo from "../../../components/docs/LettersDemo.astro";
 import WordsDemo from "../../../components/docs/WordsDemo.astro";
 import wordsReact from "../../../snippets/text/heading-words.jsx?raw";
 import wordsVue from "../../../snippets/text/heading-words.vue?raw";
+import wordsSvelte from "../../../snippets/text/heading-words.svelte?raw";
 import wordsAstro from "../../../snippets/text/heading-words.astro?raw";
 import wordsJs from "../../../snippets/text/heading-words.js?raw";
 import lettersReact from "../../../snippets/text/heading-letters.jsx?raw";
 import lettersVue from "../../../snippets/text/heading-letters.vue?raw";
+import lettersSvelte from "../../../snippets/text/heading-letters.svelte?raw";
 import lettersAstro from "../../../snippets/text/heading-letters.astro?raw";
 import lettersJs from "../../../snippets/text/heading-letters.js?raw";
 
@@ -27,6 +29,7 @@ Wrap each word in an element:
 <FrameworkTabs
   react={wordsReact}
   vue={wordsVue}
+  svelte={wordsSvelte}
   astro={wordsAstro}
   js={wordsJs}
 />
@@ -42,6 +45,7 @@ Split the text with `Array.from(text)`, and put each letter in an element.
 <FrameworkTabs
   react={lettersReact}
   vue={lettersVue}
+  svelte={lettersSvelte}
   astro={lettersAstro}
   js={lettersJs}
 />

@@ -1,12 +1,12 @@
 ---
 title: Server rendering without a flash
-description: "How the React, Vue and Astro packages of Awesome Reveal hide content in the server HTML, and how a 5 second hold shows the content when no script runs."
+description: "How the React, Vue, Svelte and Astro packages of Awesome Reveal hide content in the server HTML, and how a 5 second hold shows the content when no script runs."
 sidebar:
   order: 2
   label: Server rendering
 ---
 
-A server-rendered page shows its HTML before the scripts run. If a script hides the content, the content shows, then hides, then animates. The React, Vue and Astro packages hide the waiting content in the server HTML, so it does not flash.
+A server-rendered page shows its HTML before the scripts run. If a script hides the content, the content shows, then hides, then animates. The React, Vue, Svelte and Astro packages hide the waiting content in the server HTML, so it does not flash.
 
 ## Hidden in the server HTML
 
@@ -14,6 +14,8 @@ Each waiting element has the `data-awesome-reveal` attribute in the server HTML:
 
 - `Reveal` and the other reveal APIs set `data-awesome-reveal="hidden"` on the element.
 - `Cascade` and the other cascade APIs set `data-awesome-reveal="cascade"` on the container.
+
+Exception: the Svelte `reveal` and `cascade` attachments do not run on the server, so the server HTML shows the element. See [SvelteKit](/frameworks/sveltekit/#components-and-attachments).
 
 The `reveal.css` stylesheet of the package gives `opacity: 0` to each hidden element and to the direct children of each cascade container. The element keeps its size and its place, so the layout does not move at the reveal. At the reveal, the package removes the attribute, and the entrance starts.
 
@@ -50,7 +52,7 @@ The stylesheet hides content only for the `screen` media type, and only with [`p
 
 ## The JavaScript API
 
-`@awesome-reveal/core` has no stylesheet, and it does not hide content before your script calls `reveal()` or `cascade()`. Server-rendered content can show, then animate. For server-rendered pages, use the React, Vue or Astro package.
+`@awesome-reveal/core` has no stylesheet, and it does not hide content before your script calls `reveal()` or `cascade()`. Server-rendered content can show, then animate. For server-rendered pages, use the React, Vue, Svelte or Astro package.
 
 You can import core on the server. Call `reveal()` and `cascade()` only in the browser.
 

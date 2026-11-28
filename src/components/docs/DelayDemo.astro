@@ -8,6 +8,7 @@ import astro from "../../snippets/timing/page-intro.astro?raw";
 import js from "../../snippets/timing/page-intro.js?raw";
 import react from "../../snippets/timing/page-intro.jsx?raw";
 import vue from "../../snippets/timing/page-intro.vue?raw";
+import svelte from "../../snippets/timing/page-intro.svelte?raw";
 import DemoFrame from "./DemoFrame.astro";
 import FrameworkTabs from "./FrameworkTabs.astro";
 
@@ -56,7 +57,7 @@ const values = delays.map(String);
     slot="code"
     selected={SNIPPET_DELAY}
     {...frameworkVariants(
-      { react, vue, astro, js },
+      { react, vue, svelte, astro, js },
       numberOptionCode("delay"),
       SNIPPET_DELAY,
       values,

@@ -394,6 +394,15 @@ code:not(pre *, .sl-markdown-content *) {
 }
 
 starlight-tabs {
+  container-type: inline-size;
+
+  /* The five tab labels overflow below 28rem with the Starlight padding. */
+  @container (width < 28rem) {
+    [role="tab"] {
+      padding-inline: var(--space-3);
+    }
+  }
+
   [role="tablist"] {
     border-bottom-width: 1px;
     border-color: var(--sl-color-hairline-light);

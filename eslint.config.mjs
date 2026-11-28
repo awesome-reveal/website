@@ -3,6 +3,7 @@ import eslint from "@eslint/js";
 import eslintReact from "@eslint-react/eslint-plugin";
 import eslintPluginAstro from "eslint-plugin-astro";
 import reactHooks from "eslint-plugin-react-hooks";
+import pluginSvelte from "eslint-plugin-svelte";
 import pluginVue from "eslint-plugin-vue";
 import globals from "globals";
 import { fileURLToPath } from "node:url";
@@ -17,6 +18,8 @@ export default [
   ...pluginVue.configs["flat/recommended"],
   // Prettier formats the templates, and the Vue layout rules conflict with it.
   pluginVue.configs["no-layout-rules"],
+  ...pluginSvelte.configs.recommended,
+  ...pluginSvelte.configs.prettier,
   includeIgnoreFile(gitignorePath),
   {
     files: ["*.mjs"],
@@ -25,7 +28,7 @@ export default [
     },
   },
   {
-    files: ["src/snippets/**/*.{js,jsx,vue}"],
+    files: ["src/snippets/**/*.{js,jsx,vue,svelte}"],
     languageOptions: {
       globals: globals.browser,
     },

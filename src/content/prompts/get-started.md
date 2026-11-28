@@ -7,6 +7,7 @@ Add scroll reveal animations to this project with Awesome Reveal (https://awesom
 1. Find the framework of this project, and choose its package:
    - React, Next.js: `@awesome-reveal/react`
    - Vue, Nuxt: `@awesome-reveal/vue`
+   - Svelte, SvelteKit: `@awesome-reveal/svelte`
    - Astro: `@awesome-reveal/astro`
    - Plain JavaScript or TypeScript, or another framework: `@awesome-reveal/core`
 2. Install the package with the package manager of this project.

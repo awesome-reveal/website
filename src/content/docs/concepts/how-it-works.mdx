@@ -12,7 +12,7 @@ Awesome Reveal uses two APIs of the browser. The [Intersection Observer API](htt
 
 All packages use `@awesome-reveal/core`. A waiting element works in one of two ways:
 
-- **React, Vue and Astro**: the stylesheet of the package hides the waiting element with `opacity: 0`, at its resting position. The package creates the entrance at the reveal. See [Server rendering](/concepts/server-rendering/).
+- **React, Vue, Svelte and Astro**: the stylesheet of the package hides the waiting element with `opacity: 0`, at its resting position. The package creates the entrance at the reveal. See [Server rendering](/concepts/server-rendering/).
 - **The JavaScript API**: `reveal()` and `cascade()` create the entrance when you call them, and pause it at its start. Until the reveal, `reveal()` holds the element, and `cascade()` holds each direct child, at the first keyframe.
 
 ## The entrance is a native animation
@@ -33,11 +33,11 @@ Focus in a waiting element also reveals it. See [Accessibility](/concepts/access
 
 ## One entrance for each element
 
-At the reveal, the observer stops. The entrance plays one time, and it has no exit animation. In React, Vue and Astro, [use `when`](/guides/manual-control/#play-the-entrance-again) to play it again.
+At the reveal, the observer stops. The entrance plays one time, and it has no exit animation. In React, Vue, Svelte and Astro, [use `when`](/guides/manual-control/#play-the-entrance-again) to play it again.
 
 In the JavaScript API, each element releases its observer and its event listeners when its entrances finish. The element keeps its resting style. To stop all the elements of a call before that, call `dispose()` on the handle that `reveal()` or `cascade()` returns.
 
-In React, Vue and Astro, the observer stops also when the element leaves the page.
+In React, Vue, Svelte and Astro, the observer stops also when the element leaves the page.
 
 ## Errors
 

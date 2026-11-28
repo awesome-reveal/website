@@ -10,9 +10,10 @@ import FrameworkTabs from "../../../components/docs/FrameworkTabs.astro";
 import RevealEventsDemo from "../../../components/docs/RevealEventsDemo.astro";
 import revealedReact from "../../../snippets/reveal-events/revealed-card.jsx?raw";
 import revealedVue from "../../../snippets/reveal-events/revealed-card.vue?raw";
+import revealedSvelte from "../../../snippets/reveal-events/revealed-card.svelte?raw";
 import revealedAstro from "../../../snippets/reveal-events/revealed-card.astro?raw";
 
-React, Vue and Astro tell your code when an element reveals. `@awesome-reveal/core` has no callback.
+React, Vue, Svelte and Astro tell your code when an element reveals. `@awesome-reveal/core` has no callback.
 
 ## Run code when the reveal starts
 
@@ -20,6 +21,7 @@ Each package gives the revealed element in a different way:
 
 - React: the [`onReveal`](/reference/options/#onreveal) prop.
 - Vue: the `reveal` event of `Reveal` and `Cascade`, and the `onReveal` option of `v-reveal` and `v-cascade`.
+- Svelte: the `onReveal` prop of `Reveal` and `Cascade`, and the `onReveal` option of the `reveal` and `cascade` attachments.
 - Astro: the [`reveal` DOM event](/reference/astro/#the-reveal-event).
 
 <RevealEventsDemo id="on-reveal" title="Run code when the reveal starts" />
@@ -59,8 +61,13 @@ In the JavaScript API, a waiting entrance is a paused animation, and a paused an
 
 ## Read the revealed state
 
-React and Vue give a `revealed` value that is `true` after the reveal. In Astro, the result of [`getReveal`](/reference/astro/#getreveal) has a `revealed` property.
+React, Vue and Svelte give a `revealed` value that is `true` after the reveal. In Astro, the result of [`getReveal`](/reference/astro/#getreveal) has a `revealed` property.
 
-<FrameworkTabs react={revealedReact} vue={revealedVue} astro={revealedAstro} />
+<FrameworkTabs
+  react={revealedReact}
+  vue={revealedVue}
+  svelte={revealedSvelte}
+  astro={revealedAstro}
+/>
 
 In React, `useReveal` animates your own element with no wrapper. Spread `getProps()` on one DOM element.

@@ -3,6 +3,7 @@ import { Reveal } from "@awesome-reveal/astro";
 import astro from "../../snippets/reveal-events/pricing-title.astro?raw";
 import react from "../../snippets/reveal-events/pricing-title.jsx?raw";
 import vue from "../../snippets/reveal-events/pricing-title.vue?raw";
+import svelte from "../../snippets/reveal-events/pricing-title.svelte?raw";
 import DemoFrame from "./DemoFrame.astro";
 import FrameworkTabs from "./FrameworkTabs.astro";
 
@@ -25,7 +26,13 @@ const { id, title } = Astro.props;
       <li>Waiting for the reveal.</li>
     </ol>
   </div>
-  <FrameworkTabs slot="code" react={react} vue={vue} astro={astro} />
+  <FrameworkTabs
+    slot="code"
+    react={react}
+    vue={vue}
+    svelte={svelte}
+    astro={astro}
+  />
 </DemoFrame>
 
 <script>

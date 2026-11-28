@@ -4,5 +4,5 @@
     "erasableSyntaxOnly": true
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "src/snippets/**/*.vue"]
+  "exclude": ["dist", "src/snippets/**/*.vue", "src/snippets/**/*.svelte"]
 }

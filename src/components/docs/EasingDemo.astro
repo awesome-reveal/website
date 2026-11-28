@@ -6,6 +6,7 @@ import astro from "../../snippets/keyframes/bouncing-logo.astro?raw";
 import js from "../../snippets/keyframes/bouncing-logo.js?raw";
 import react from "../../snippets/keyframes/bouncing-logo.jsx?raw";
 import vue from "../../snippets/keyframes/bouncing-logo.vue?raw";
+import svelte from "../../snippets/keyframes/bouncing-logo.svelte?raw";
 import DemoFrame from "./DemoFrame.astro";
 import FrameworkTabs from "./FrameworkTabs.astro";
 
@@ -56,7 +57,7 @@ const values = Object.keys(easings) as EasingName[];
     slot="code"
     selected={SNIPPET_EASING}
     {...frameworkVariants(
-      { react, vue, astro, js },
+      { react, vue, svelte, astro, js },
       (_, value) => `easing: "${easings[value as EasingName]}"`,
       SNIPPET_EASING,
       values,

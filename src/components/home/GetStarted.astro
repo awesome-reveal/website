@@ -37,6 +37,19 @@ import { Reveal } from "@awesome-reveal/vue";
 </template>`,
   },
   {
+    label: "Svelte",
+    pkg: "@awesome-reveal/svelte",
+    guide: "/frameworks/svelte/",
+    lang: "svelte",
+    code: `<script>
+  import { Reveal } from "@awesome-reveal/svelte";
+</script>
+
+<Reveal from="left">
+  <h1>Hello</h1>
+</Reveal>`,
+  },
+  {
     label: "Astro",
     pkg: "@awesome-reveal/astro",
     guide: "/frameworks/astro/",
@@ -74,7 +87,7 @@ reveal("h1", { from: "left" });`,
       <h2 class="slide-title">Start in under a minute</h2>
       <p class="slide-lead">
         Pick your framework, install one package and wrap an element. Each
-        package includes skills for AI agents. All four packages share the same
+        package includes skills for AI agents. All five packages share the same
         core, the same entrance options and TypeScript types.
       </p>
     </Reveal>

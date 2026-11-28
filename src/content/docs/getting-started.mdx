@@ -1,6 +1,6 @@
 ---
 title: Get started with scroll animations
-description: Install Awesome Reveal for React, Vue, Astro or JavaScript, reveal your first element on scroll, and animate the items of a list one after the other.
+description: Install Awesome Reveal for React, Vue, Svelte, Astro or JavaScript, reveal your first element on scroll, and animate the items of a list one after the other.
 sidebar:
   label: Get started
 ---
@@ -10,10 +10,12 @@ import AgentPrompt from "../../components/docs/AgentPrompt.astro";
 import FrameworkTabs from "../../components/docs/FrameworkTabs.astro";
 import revealReact from "../../snippets/getting-started/hero-title.jsx?raw";
 import revealVue from "../../snippets/getting-started/hero-title.vue?raw";
+import revealSvelte from "../../snippets/getting-started/hero-title.svelte?raw";
 import revealAstro from "../../snippets/getting-started/hero-title.astro?raw";
 import revealJs from "../../snippets/getting-started/hero-title.js?raw";
 import cascadeReact from "../../snippets/getting-started/feature-list.jsx?raw";
 import cascadeVue from "../../snippets/getting-started/feature-list.vue?raw";
+import cascadeSvelte from "../../snippets/getting-started/feature-list.svelte?raw";
 import cascadeAstro from "../../snippets/getting-started/feature-list.astro?raw";
 import cascadeJs from "../../snippets/getting-started/feature-list.js?raw";
 
@@ -27,6 +29,7 @@ Awesome Reveal animates elements when they scroll into view. Each framework pack
 | ---------- | ----------------- | -------------- |
 | React      | 18 or 19          | 20.19 or later |
 | Vue        | 3.5 or later      | 20.19 or later |
+| Svelte     | 5.46.4 or later   | 20.19 or later |
 | Astro      | 6 or 7            | 22.12 or later |
 | JavaScript |                   | 20.19 or later |
 
@@ -47,6 +50,7 @@ Wrap the element in `Reveal`. With `@awesome-reveal/core`, call `reveal()` with 
 <FrameworkTabs
   react={revealReact}
   vue={revealVue}
+  svelte={revealSvelte}
   astro={revealAstro}
   js={revealJs}
 />
@@ -60,26 +64,27 @@ When the element enters the viewport, it [fades in and moves up 24 pixels](/guid
 <FrameworkTabs
   react={cascadeReact}
   vue={cascadeVue}
+  svelte={cascadeSvelte}
   astro={cascadeAstro}
   js={cascadeJs}
 />
 
 ## What happens when the page loads
 
-- The React, Vue and Astro packages render the element as hidden in the server HTML, so the element [does not flash](/concepts/server-rendering/) before the script runs. Hydrate the reveal content eagerly. See [The 5 second hold](/concepts/server-rendering/#the-5-second-hold).
+- Except for the Svelte attachments, the React, Vue, Svelte and Astro packages render the element as hidden in the server HTML, so the element [does not flash](/concepts/server-rendering/) before the script runs. Hydrate the reveal content eagerly. See [The 5 second hold](/concepts/server-rendering/#the-5-second-hold).
 - `@awesome-reveal/core` [does not hide content](/concepts/server-rendering/#the-javascript-api) before your script calls `reveal()`.
 - If the user asks for [reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion), the content shows at once, with [no animation](/concepts/accessibility/#reduced-motion).
 - In [older browsers](/reference/browser-support/#older-browsers), the content does not stay hidden.
 
-<Aside type="caution" title="React or Vue in an Astro island">
-  Hydrate the island with `client:load`, not `client:visible`. Import
-  `@awesome-reveal/react/reveal.css` or `@awesome-reveal/vue/reveal.css` in the
-  Astro page or layout. See [React or Vue in
-  Astro](/frameworks/react-vue-astro/).
+<Aside type="caution" title="React, Vue or Svelte in an Astro island">
+  Hydrate the island with `client:load`, not `client:visible`. For React or Vue,
+  also import `@awesome-reveal/react/reveal.css` or
+  `@awesome-reveal/vue/reveal.css` in the Astro page or layout. See [React, Vue
+  or Svelte in Astro](/frameworks/react-vue-astro/).
 </Aside>
 
 ## Next steps
 
 - [Choose the entrance](/guides/entrances/): fade and slide in from a side, or zoom, rotate and blur.
 - [Options](/reference/options/): all the options, with their types and default values.
-- Frameworks: add scroll animations to [React](/frameworks/react/), [Next.js](/frameworks/nextjs/), [Vue](/frameworks/vue/), [Vue SSR and Nuxt](/frameworks/vue-ssr-nuxt/), [Astro](/frameworks/astro/) or [plain JavaScript](/frameworks/javascript/).
+- Frameworks: add scroll animations to [React](/frameworks/react/), [Next.js](/frameworks/nextjs/), [Vue](/frameworks/vue/), [Vue SSR and Nuxt](/frameworks/vue-ssr-nuxt/), [Svelte](/frameworks/svelte/), [SvelteKit](/frameworks/sveltekit/), [Astro](/frameworks/astro/) or [plain JavaScript](/frameworks/javascript/).

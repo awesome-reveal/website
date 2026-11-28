@@ -10,6 +10,7 @@ import astroSnippet from "../../snippets/entrances/section-title.astro?raw";
 import jsSnippet from "../../snippets/entrances/section-title.js?raw";
 import reactSnippet from "../../snippets/entrances/section-title.jsx?raw";
 import vueSnippet from "../../snippets/entrances/section-title.vue?raw";
+import svelteSnippet from "../../snippets/entrances/section-title.svelte?raw";
 import DemoFrame from "./DemoFrame.astro";
 import FrameworkTabs from "./FrameworkTabs.astro";
 
@@ -56,6 +57,7 @@ const snippets: Record<
   { code: string; from: (from: From) => string }
 > = {
   react: { code: reactSnippet, from: jsxFrom },
+  svelte: { code: svelteSnippet, from: jsxFrom },
   astro: { code: astroSnippet, from: jsxFrom },
   vue: {
     code: vueSnippet,
@@ -116,6 +118,7 @@ const choices = options.map(({ label, from }) => ({
     selected={selected}
     react={entranceVariants("react")}
     vue={entranceVariants("vue")}
+    svelte={entranceVariants("svelte")}
     astro={entranceVariants("astro")}
     js={entranceVariants("js")}
   />
