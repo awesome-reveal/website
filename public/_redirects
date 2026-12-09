@@ -29,7 +29,3 @@
 /v4/docs/ /v4/ 301
 /v4/docs/getting-started /v4/guides/getting-started/ 301
 /v4/docs/* /v4/guides/:splat 301
-/getting-started /getting-started/ 301
-/concepts/alternatives /concepts/alternatives/ 301
-/guides/migrate-from-react-reveal /guides/migrate-from-react-reveal/ 301
-/guides/text /guides/text/ 301
