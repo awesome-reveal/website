@@ -1,6 +1,7 @@
 ---
 import { Cascade } from "@awesome-reveal/astro";
 import {
+  type Framework,
   frameworkVariants,
   numberOptionCode,
 } from "../../lib/snippet-variants";
@@ -16,9 +17,10 @@ interface Props {
   id: string;
   title: string;
   intervals: number[];
+  frameworks?: Framework[];
 }
 
-const { id, title, intervals } = Astro.props;
+const { id, title, intervals, frameworks } = Astro.props;
 
 // The snippet files show this interval, and each choice replaces it.
 const SNIPPET_INTERVAL = "80";
@@ -55,6 +57,7 @@ const CARD_COUNT = 6;
   <FrameworkTabs
     slot="code"
     selected={SNIPPET_INTERVAL}
+    frameworks={frameworks}
     {...frameworkVariants(
       { react, vue, svelte, astro, js },
       numberOptionCode("interval"),
