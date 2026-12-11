@@ -1,0 +1,22 @@
+---
+import { Code } from "@astrojs/starlight/components";
+import type { SnippetVariant } from "../../lib/snippet-variants";
+import SnippetVariants from "./SnippetVariants.astro";
+
+interface Props {
+  pkg: string;
+  lang: string;
+  variants: SnippetVariant[];
+  install: boolean;
+  selected: string;
+}
+
+const { pkg, lang, variants, install, selected } = Astro.props;
+---
+
+{install && <Code code={`pnpm add ${pkg}`} lang="shell" />}
+{variants.length <= 1 ? (
+  variants.map(({ code, mark }) => <Code code={code} lang={lang} mark={mark} />)
+) : (
+  <SnippetVariants variants={variants} lang={lang} selected={selected} />
+)}

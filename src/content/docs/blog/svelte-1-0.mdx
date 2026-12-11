@@ -1,0 +1,144 @@
+---
+title: "Awesome Reveal 1.0 for Svelte 5 and SvelteKit: scroll reveal animations"
+description: "Awesome Reveal 1.0 adds scroll reveal animations to Svelte 5 and SvelteKit: Reveal and Cascade components hidden in the server HTML, and attachments."
+date: 2026-12-11
+authors: dennis
+tags:
+  - Release
+  - Svelte
+excerpt: "@awesome-reveal/svelte 1.0 is on npm. Fade, slide and stagger elements as they scroll into view in Svelte 5 and SvelteKit, with components that render hidden in the server HTML and attachments for your own elements."
+---
+
+import CascadeDemo from "../../../components/docs/CascadeDemo.astro";
+import EntranceDemo from "../../../components/docs/EntranceDemo.astro";
+
+`@awesome-reveal/svelte` 1.0 is out. It brings scroll reveal animations to Svelte 5 and SvelteKit: wrap an element in `Reveal`, and it fades in when it scrolls into view.
+
+```shell
+pnpm add @awesome-reveal/svelte
+```
+
+```svelte
+<script>
+  import { Reveal } from "@awesome-reveal/svelte";
+</script>
+
+<Reveal>
+  <h1>Hello</h1>
+</Reveal>
+```
+
+That's the whole setup. You don't import a stylesheet, and in SvelteKit the content waits hidden in the server HTML, so it doesn't show before its entrance. It uses the same core as the [React, Vue and Astro packages](/blog/awesome-reveal-1-0/), with the same animation options and defaults.
+
+## Svelte scroll animation demos
+
+Pick an entrance. The replay button plays it again, and the code below the demo changes with your choice.
+
+<EntranceDemo
+  id="entrance"
+  title="Entrances"
+  selected="Bottom"
+  frameworks={["svelte"]}
+  options={[
+    { label: "Bottom", from: "bottom" },
+    { label: "Left", from: "left" },
+    { label: "Zoom", from: { opacity: 0, scale: 0.8 } },
+    { label: "Blur", from: { opacity: 0, blur: 8 } },
+  ]}
+/>
+
+`Cascade` reveals its direct children one after another. The interval is the time between the start of two entrances, in milliseconds. At 0, all the children start together:
+
+<CascadeDemo
+  id="cascade"
+  title="A staggered list"
+  intervals={[0, 80, 160]}
+  frameworks={["svelte"]}
+/>
+
+If your system asks for reduced motion, the demos show the content at once, with no animation.
+
+## Why Svelte transitions don't fit scroll reveals
+
+Svelte has great built-in transitions, so why another package? I tried to build scroll reveals with `in:` and an Intersection Observer action, and I ran into three problems:
+
+- **Server-rendered content.** When Svelte [hydrates](https://svelte.dev/docs/svelte/imperative-component-api#hydrate) the server HTML, intro transitions don't play by default. The usual workaround puts the content in an `{#if}` block that opens after mount, so the content is no longer in the server HTML.
+- **The hidden state.** An action runs only in the browser, when the element mounts. If you hide the element in the action, the server HTML shows it first, and it disappears when the script runs. If you hide it with CSS, it stays hidden when the script fails.
+- **Reduced motion.** The built-in transitions run on the Web Animations API, so a `prefers-reduced-motion` media query in your CSS doesn't stop them. You have to read [`prefersReducedMotion`](https://svelte.dev/docs/svelte/svelte-motion#prefersReducedMotion) yourself, for example in a shared helper for your transitions.
+
+`@awesome-reveal/svelte` handles all three for you.
+
+## Server rendering in SvelteKit with no flash
+
+`Reveal` hides its element and `Cascade` hides its direct children in the server HTML. Hydration attaches them with no hydration mismatch. If the script fails to load, the content shows after a [5 second hold](/concepts/server-rendering/#the-5-second-hold), so a broken script doesn't hide your page. See [SvelteKit scroll animations](/frameworks/sveltekit/) for the setup.
+
+## Attachments for Svelte 5
+
+Svelte 5.29 added [attachments](https://svelte.dev/docs/svelte/@attach), and the package has two: `reveal` and `cascade`. They need no wrapper element: `reveal` animates the element that you attach it to, and `cascade` animates its direct children. Here, each item that the button adds slides in from the left:
+
+```svelte
+<script>
+  import { reveal } from "@awesome-reveal/svelte";
+
+  let items = $state([]);
+</script>
+
+<button onclick={() => items.push(`Item ${items.length + 1}`)}>
+  Add an item
+</button>
+{#each items as item}
+  <p {@attach reveal(() => ({ from: "left" }))}>{item}</p>
+{/each}
+```
+
+The options come from a function. When the state that the function reads changes, the attachment updates the options of the same reveal.
+
+You can also define an attachment once in a module, and [use it on many elements](/reference/svelte/#reveal-1).
+
+Attachments don't run on the server, so use them for content that only the browser renders, such as these items. For server-rendered content, use `Reveal` and `Cascade`. The [Svelte API](/reference/svelte/) page lists every component, attachment and type.
+
+## Manual reveals, reveal events and the revealed state
+
+- **`when`** reveals an element from your own state, for example when a panel opens. See [Trigger the reveal](/guides/manual-control/).
+- **`onReveal`** runs your code when the element reveals. See [Run code when an element reveals](/guides/reveal-events/).
+- **The `children` snippet** gets `revealed`, so the content can change after the reveal:
+
+```svelte
+<script>
+  import { Reveal } from "@awesome-reveal/svelte";
+</script>
+
+<Reveal as="article">
+  {#snippet children({ revealed })}
+    {revealed ? "Hello" : "Waiting"}
+  {/snippet}
+</Reveal>
+```
+
+## Accessibility and bundle size
+
+- **Reduced motion.** If the user asks for reduced motion, the content shows at once, with no animation.
+- **Keyboard focus and print.** Waiting content shows when it gets the keyboard focus, unless `when` is `false`. It also shows when you print the page. See [Accessibility](/concepts/accessibility/).
+- **Small.** I bundled every export of the package with Vite. With the core and the stylesheet, it adds about 2.6 kB gzipped. Svelte itself isn't included.
+- **No scroll listeners.** The Intersection Observer API finds the elements that enter the viewport, so no code runs on each scroll event. See [Performance](/concepts/performance/).
+- **Content Security Policy.** The package writes no `style` attribute and no inline script, so a strict `style-src 'self'` policy works when your build serves the stylesheet as a file from your origin.
+
+## Tested on Svelte 5 and SvelteKit
+
+For the supported Svelte and Node.js versions, see [Requirements](/getting-started/#requirements). Each pull request and each push to `main` runs the type, server rendering, hydration and browser tests of the package. The CI also installs the built package in a Svelte app, a SvelteKit app and an Astro site with a Svelte island, and checks the oldest supported Svelte version. For a Svelte component in Astro, see [React, Vue or Svelte in Astro](/frameworks/react-vue-astro/).
+
+## A skill for your coding agent
+
+The package includes the `adding-reveal-animations` skill. It teaches coding agents, such as Claude Code or Codex, the components and attachments of `@awesome-reveal/svelte`. With pnpm 12.11 or later, approve the package after the install, and pnpm links its skills into your project. See [AI coding agent skills and llms.txt](/guides/ai-agents/).
+
+## Get started with Awesome Reveal for Svelte
+
+Install the package and add your first reveal:
+
+```shell
+pnpm add @awesome-reveal/svelte
+```
+
+Then follow [Svelte scroll animations](/frameworks/svelte/), or [SvelteKit scroll animations](/frameworks/sveltekit/) for a SvelteKit app. The [Get started](/getting-started/) page also has a prompt that you can give your coding agent, so it adds the animations for you.
+
+The code is on [GitHub](https://github.com/awesome-reveal/awesome-reveal), under the MIT license. If you like it, a star on GitHub helps other Svelte developers find it. I'd like to hear what works and what doesn't, so tell me in [GitHub Discussions](https://github.com/awesome-reveal/awesome-reveal/discussions). To follow the next updates, subscribe to the [RSS feed of this blog](/blog/rss.xml).

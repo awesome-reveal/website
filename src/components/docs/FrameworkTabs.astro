@@ -1,16 +1,22 @@
 ---
-import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
+import { TabItem, Tabs } from "@astrojs/starlight/components";
 import type { Framework, SnippetVariant } from "../../lib/snippet-variants";
-import SnippetVariants from "./SnippetVariants.astro";
+import FrameworkSnippet from "./FrameworkSnippet.astro";
 
 type Props = Partial<Record<Framework, string | SnippetVariant[]>> & {
   install?: boolean;
   selected?: string;
+  frameworks?: Framework[] | undefined;
 };
 
-const { install = false, selected = "", ...snippets } = Astro.props;
+const {
+  install = false,
+  selected = "",
+  frameworks: shownFrameworks,
+  ...snippets
+} = Astro.props;
 
-const frameworks = [
+const allFrameworks = [
   { key: "react", label: "React", pkg: "@awesome-reveal/react", lang: "jsx" },
   { key: "vue", label: "Vue", pkg: "@awesome-reveal/vue", lang: "vue" },
   {
@@ -22,7 +28,8 @@ const frameworks = [
   { key: "astro", label: "Astro", pkg: "@awesome-reveal/astro", lang: "astro" },
   { key: "js", label: "JavaScript", pkg: "@awesome-reveal/core", lang: "js" },
 ] as const;
-const tabs = frameworks
+const tabs = allFrameworks
+  .filter(({ key }) => !shownFrameworks || shownFrameworks.includes(key))
   .filter(({ key }) => install || snippets[key])
   .map((framework) => {
     const snippet = snippets[framework.key] ?? [];
@@ -32,18 +39,17 @@ const tabs = frameworks
   });
 ---
 
-{/* The key is the same as on the home page, so a framework choice applies on all pages. */}
-<Tabs syncKey="framework">
-  {tabs.map(({ label, pkg, lang, variants }) => (
-    <TabItem label={label}>
-      {install && <Code code={`pnpm add ${pkg}`} lang="shell" />}
-      {variants.length <= 1 ? (
-        variants.map(({ code, mark }) => (
-          <Code code={code} lang={lang} mark={mark} />
-        ))
-      ) : (
-        <SnippetVariants variants={variants} lang={lang} selected={selected} />
-      )}
-    </TabItem>
-  ))}
-</Tabs>
+{tabs.length === 1 ? (
+  tabs.map(({ pkg, lang, variants }) => (
+    <FrameworkSnippet {...{ pkg, lang, variants, install, selected }} />
+  ))
+) : (
+  /* The key is the same as on the home page, so a framework choice applies on all pages. */
+  <Tabs syncKey="framework">
+    {tabs.map(({ label, pkg, lang, variants }) => (
+      <TabItem label={label}>
+        <FrameworkSnippet {...{ pkg, lang, variants, install, selected }} />
+      </TabItem>
+    ))}
+  </Tabs>
+)}
