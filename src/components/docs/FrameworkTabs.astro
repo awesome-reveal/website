@@ -1,7 +1,7 @@
 ---
-import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
+import { TabItem, Tabs } from "@astrojs/starlight/components";
 import type { Framework, SnippetVariant } from "../../lib/snippet-variants";
-import SnippetVariants from "./SnippetVariants.astro";
+import FrameworkSnippet from "./FrameworkSnippet.astro";
 
 type Props = Partial<Record<Framework, string | SnippetVariant[]>> & {
   install?: boolean;
@@ -39,18 +39,17 @@ const tabs = allFrameworks
   });
 ---
 
-{/* The key is the same as on the home page, so a framework choice applies on all pages. A single tab must not overwrite that choice. */}
-<Tabs {...(tabs.length > 1 && { syncKey: "framework" })}>
-  {tabs.map(({ label, pkg, lang, variants }) => (
-    <TabItem label={label}>
-      {install && <Code code={`pnpm add ${pkg}`} lang="shell" />}
-      {variants.length <= 1 ? (
-        variants.map(({ code, mark }) => (
-          <Code code={code} lang={lang} mark={mark} />
-        ))
-      ) : (
-        <SnippetVariants variants={variants} lang={lang} selected={selected} />
-      )}
-    </TabItem>
-  ))}
-</Tabs>
+{tabs.length === 1 ? (
+  tabs.map(({ pkg, lang, variants }) => (
+    <FrameworkSnippet {...{ pkg, lang, variants, install, selected }} />
+  ))
+) : (
+  /* The key is the same as on the home page, so a framework choice applies on all pages. */
+  <Tabs syncKey="framework">
+    {tabs.map(({ label, pkg, lang, variants }) => (
+      <TabItem label={label}>
+        <FrameworkSnippet {...{ pkg, lang, variants, install, selected }} />
+      </TabItem>
+    ))}
+  </Tabs>
+)}
