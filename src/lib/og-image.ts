@@ -19,10 +19,10 @@ const headlineSizes: Record<OgCard["layout"], number[]> = {
   page: [104, 88, 76],
 };
 
-const fontVariables = [
-  "--font-bricolage",
-  "--font-hanken",
-  "--font-jetbrains",
+const fontFamilies = [
+  { name: "Bricolage Grotesque", cssVariable: "--font-bricolage" },
+  { name: "Hanken Grotesk", cssVariable: "--font-hanken" },
+  { name: "JetBrains Mono", cssVariable: "--font-jetbrains" },
 ] as const;
 
 const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="72 152 368 208"><g fill="#ffd23f"><circle cx="176" cy="256" r="104" opacity=".25"/><circle cx="256" cy="256" r="104" opacity=".5"/><circle cx="336" cy="256" r="104"/></g></svg>`;
@@ -127,15 +127,27 @@ const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 // The file names contain a hash of the font. At build time, the full URL has a random port.
-const fontPaths = fontVariables.flatMap((cssVariable) =>
-  fontData[cssVariable].flatMap((font) => font.src.map(({ url }) => url)),
+const fontFiles = fontFamilies.flatMap(({ name, cssVariable }) =>
+  fontData[cssVariable].flatMap((font) =>
+    font.src.map(({ url }) => ({ name, path: url })),
+  ),
 );
 
-// Takumi loads each URL once, and takes the family name from the font file.
+const loadFont = async (path: string) => {
+  const response = await fetch(getFontFileURL(path));
+  if (!response.ok) throw new Error(`The font ${path} did not load.`);
+  return response.arrayBuffer();
+};
+
+// The name is explicit: the Bricolage file has the name of a static instance, not of the family.
 const renderOptions = {
   ...ogImageSize,
   css,
-  fonts: fontPaths.map((path) => getFontFileURL(path)),
+  fonts: fontFiles.map(({ name, path }) => ({
+    key: path,
+    name,
+    data: () => loadFont(path),
+  })),
 };
 
 // A break after a hyphen splits a package name, such as react-awesome-reveal.
@@ -158,7 +170,7 @@ const cardHtmlVariants = (card: OgCard) =>
 /** Changes when the text, the design or the fonts of the card change. Social sites cache an image by its URL. */
 export const getOgImageHash = (card: OgCard) =>
   createHash("sha256")
-    .update(JSON.stringify({ css, fontPaths, ogImageSize, maxTextBottom }))
+    .update(JSON.stringify({ css, fontFiles, ogImageSize, maxTextBottom }))
     .update(cardHtmlVariants(card).join())
     .digest("hex")
     .slice(0, 8);

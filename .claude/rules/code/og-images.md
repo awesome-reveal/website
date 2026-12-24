@@ -7,7 +7,7 @@ paths:
 
 # OG cards
 
-The build renders a 1200×630 card for each docs page with Takumi, at `/og/<slug>.<hash>.png`. The hash comes from the markup, the CSS, the font file names and the size limits of the card, so a change to the design or to a title gives a new URL, and social sites fetch the new image. `/og/*` has an `immutable` cache header, so an input that changes the image must be in the hash. The takumi-js version is not in the hash: if an upgrade changes the images, change the CSS or the markup to get new URLs. Pages without a docs entry, such as the 404 page and the blog lists, get the home card.
+The build renders a 1200×630 card for each docs page with Takumi, at `/og/<slug>.<hash>.png`. The hash comes from the markup, the CSS, the font names and file names, and the size limits of the card, so a change to the design or to a title gives a new URL, and social sites fetch the new image. `/og/*` has an `immutable` cache header, so an input that changes the image must be in the hash. The takumi-js version is not in the hash: if an upgrade changes the images, change the CSS or the markup to get new URLs. Pages without a docs entry, such as the 404 page and the blog lists, get the home card.
 
 ## Design constraints
 
@@ -31,6 +31,6 @@ The GitHub social preview of `awesome-reveal/awesome-reveal` is a manual upload 
 - `var()`, `color-mix()`, descendant selectors, `text-wrap: balance`, and `font-weight` and `font-stretch` on variable fonts work.
 - `text-fit` cannot choose the headline size. It scales only a line that is wider than its box, and it ignores the box height.
 - `measure()` gives the box of each element and the `runs` of each text, with `x` and `width`. A run that is wider than its box overflows: `white-space: nowrap` does not wrap, so the box keeps its `max-width` and the text goes out of it.
-- A font loads only if its CSS variable is in `fontVariables`. Takumi takes the family name from the font file.
+- A font loads only if it is in `fontFamilies`. Its `name` there must match the `font-family` in the card CSS, because the family name in the font file can be different.
 - Takumi draws text a little lighter than Chrome on macOS at the same weight. Do not increase the weight to match a Chrome screenshot.
 - To test CSS outside Astro, import `takumi-js` in a script in the scratchpad, and load the fonts from `dist/_astro/fonts/` after a build.
