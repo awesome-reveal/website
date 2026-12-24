@@ -132,7 +132,6 @@ const fontFiles = fontFamilies.flatMap(({ name, cssVariable }) =>
     font.src.map(({ url }) => ({ name, path: url })),
   ),
 );
-const fontPaths = fontFiles.map(({ path }) => path);
 
 const loadFont = async (path: string) => {
   const response = await fetch(getFontFileURL(path));
@@ -171,7 +170,7 @@ const cardHtmlVariants = (card: OgCard) =>
 /** Changes when the text, the design or the fonts of the card change. Social sites cache an image by its URL. */
 export const getOgImageHash = (card: OgCard) =>
   createHash("sha256")
-    .update(JSON.stringify({ css, fontPaths, ogImageSize, maxTextBottom }))
+    .update(JSON.stringify({ css, fontFiles, ogImageSize, maxTextBottom }))
     .update(cardHtmlVariants(card).join())
     .digest("hex")
     .slice(0, 8);
