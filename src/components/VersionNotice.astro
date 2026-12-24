@@ -1,21 +1,47 @@
 ---
 import Clock from "@lucide/astro/icons/clock";
+import en from "../content/i18n/en.json";
 import { findArchivedVersion } from "../lib/versions";
 
-const { id } = Astro.locals.starlightRoute;
+function getRouteId() {
+  try {
+    return Astro.locals.starlightRoute?.id;
+  } catch {
+    // Text feeds render MDX outside a Starlight route.
+    return undefined;
+  }
+}
 
-const version = findArchivedVersion(id);
-const outdated = version?.label
-  ? Astro.locals.t("starlightVersions.outdated.label", { label: version.label })
-  : Astro.locals.t("starlightVersions.outdated.slug", { slug: version?.slug });
-const latest = Astro.locals.t("starlightVersions.link.latest", { link: "/" });
+const id = getRouteId();
+const version = id ? findArchivedVersion(id) : undefined;
+const outdated = !version
+  ? undefined
+  : version.label
+    ? Astro.locals.t("starlightVersions.outdated.label", {
+        label: version.label,
+      })
+    : Astro.locals.t("starlightVersions.outdated.slug", { slug: version.slug });
 ---
 
 {version && (
-  <p>
+  <p data-markdown-ignore>
     <Clock />
     <span>
-      <Fragment set:html={outdated} /> <Fragment set:html={latest} />
+      <Fragment set:html={outdated} />
+      <span class="links">
+        <a href="/frameworks/react/">
+          {Astro.locals.t(
+            "versionNotice.link.react",
+            en["versionNotice.link.react"],
+          )}
+        </a>
+        <a href="/guides/migrate-from-v4/">
+          {Astro.locals.t(
+            "versionNotice.link.migrate",
+            en["versionNotice.link.migrate"],
+          )}
+        </a>
+      </span>
     </span>
   </p>
 )}
@@ -36,7 +62,14 @@ const latest = Astro.locals.t("starlightVersions.link.latest", { link: "/" });
     line-height: var(--sl-line-height-headings);
   }
 
-  p :global(a) {
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 0.75em;
+    margin-block-start: 0.25em;
+  }
+
+  a {
     color: var(--sl-color-text-accent);
     font-weight: 600;
   }
