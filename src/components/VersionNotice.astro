@@ -8,7 +8,7 @@ const version = findArchivedVersion(id);
 const outdated = version?.label
   ? Astro.locals.t("starlightVersions.outdated.label", { label: version.label })
   : Astro.locals.t("starlightVersions.outdated.slug", { slug: version?.slug });
-const latest = Astro.locals.t("starlightVersions.link.latest", { link: "/" });
+const latest = Astro.locals.t("starlightVersions.link.latest");
 ---
 
 {version && (

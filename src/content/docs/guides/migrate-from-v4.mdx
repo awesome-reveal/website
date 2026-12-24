@@ -29,12 +29,14 @@ You can use one of these packages. The two packages give the same API.
 ```sh
 pnpm add @awesome-reveal/react
 # or, to keep the import path:
-pnpm add react-awesome-reveal
+pnpm add react-awesome-reveal@5
 ```
+
+If you choose `@awesome-reveal/react`, remove `react-awesome-reveal` after you change all the imports.
 
 ## Check the requirements
 
-- React 18 or 19.
+- The React and Node.js versions in [Requirements](/getting-started/#requirements).
 - A bundler or a runtime that loads ES modules. The packages are ES modules only.
 - If no other code uses Emotion, remove it. Version 5 does not use Emotion.
 

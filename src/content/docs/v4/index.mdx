@@ -1,8 +1,7 @@
 ---
 title: React Awesome Reveal
-description: Add stunning, performant scroll reveal animations to your React
-  applications with zero dependencies. Simple to use, highly customizable, and
-  optimized for performance.
+description: Add scroll reveal animations to your React apps with React Awesome
+  Reveal v4. Choose a built-in effect such as Fade or Slide and customize its timing.
 head:
   - tag: title
     content: React Awesome Reveal - Beautiful Scroll Animations for React
@@ -26,14 +25,13 @@ slug: v4
 import { Card, CardGrid } from "@astrojs/starlight/components";
 
 <CardGrid>
-  <Card title="Lightweight & Zero Dependencies" icon="puzzle">
-    Only 5kb gzipped. No external dependencies means faster load times and
-    better performance for your app.
+  <Card title="Built-in Effects" icon="puzzle">
+    Choose from effects such as Fade, Slide, and Zoom.
   </Card>
 
 <Card title="Built for Performance" icon="rocket">
-  Powered by the native Web Animations API for silky smooth animations that
-  won't impact your app's performance.
+  Intersection Observer detects when elements enter the viewport. Emotion
+  provides the CSS animations.
 </Card>
 
 <Card title="Developer-Friendly" icon="star">
