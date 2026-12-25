@@ -13,7 +13,7 @@ import { unified } from "unified";
 import { remove } from "unist-util-remove";
 
 const container = await AstroContainer.create();
-// `loadRenderers` loads a second copy of the Astro runtime in the build, which escapes the HTML of the page.
+// `loadRenderers` duplicates the Astro runtime in the build, which escapes the HTML.
 container.addServerRenderer({ renderer: mdxRenderer });
 
 const element = (tagName: string, children: ElementContent[]): Element => ({
