@@ -135,6 +135,8 @@ export default defineConfig({
       expressiveCode: {
         themes: [codeThemes.dark, codeThemes.light],
         useStarlightUiThemeColors: false,
+        // Shiki 4.8 does not bundle `elixir-heex`, which the Vue grammar loads through Elixir.
+        shiki: { langAlias: { "elixir-heex": "heex" } },
         styleOverrides: {
           borderRadius: "var(--radius-md)",
           borderColor: "var(--sl-color-hairline-light)",

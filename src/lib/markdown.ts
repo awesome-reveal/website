@@ -1,7 +1,6 @@
 import type { APIContext } from "astro";
-import { getContainerRenderer as getMdxRenderer } from "@astrojs/mdx/container-renderer";
+import mdxRenderer from "@astrojs/mdx/server.js";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
-import { loadRenderers } from "astro:container";
 import { render, type CollectionEntry } from "astro:content";
 import type { Element, ElementContent, Root } from "hast";
 import { matches, select, selectAll } from "hast-util-select";
@@ -13,9 +12,9 @@ import remarkStringify from "remark-stringify";
 import { unified } from "unified";
 import { remove } from "unist-util-remove";
 
-const container = await AstroContainer.create({
-  renderers: await loadRenderers([getMdxRenderer()]),
-});
+const container = await AstroContainer.create();
+// `loadRenderers` loads a second copy of the Astro runtime in the build, which escapes the HTML of the page.
+container.addServerRenderer({ renderer: mdxRenderer });
 
 const element = (tagName: string, children: ElementContent[]): Element => ({
   type: "element",
