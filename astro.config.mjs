@@ -135,6 +135,8 @@ export default defineConfig({
       expressiveCode: {
         themes: [codeThemes.dark, codeThemes.light],
         useStarlightUiThemeColors: false,
+        // Shiki does not bundle `elixir-heex`, and warns on Vue and Svelte code.
+        shiki: { langAlias: { "elixir-heex": "heex" } },
         styleOverrides: {
           borderRadius: "var(--radius-md)",
           borderColor: "var(--sl-color-hairline-light)",
