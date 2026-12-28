@@ -42,7 +42,7 @@ const askLinks = isArchived(id)
       <ChevronDown />
     </button>
     <ul
-      class="menu"
+      class="menu glass"
       id="page-actions-menu"
       role="menu"
       aria-labelledby="page-actions-trigger"
@@ -143,9 +143,7 @@ const askLinks = isArchived(id)
     margin: 0;
     padding: var(--space-1);
     list-style: none;
-    border: 1px solid var(--sl-color-hairline-light);
     border-radius: var(--radius-md);
-    background: var(--sl-color-bg-nav);
   }
   li {
     margin: 0;
@@ -155,7 +153,7 @@ const askLinks = isArchived(id)
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-sm);
+    border-radius: calc(var(--radius-md) - var(--space-1));
     color: var(--sl-color-gray-1);
     font-size: var(--sl-text-sm);
     text-decoration: none;
@@ -165,7 +163,7 @@ const askLinks = isArchived(id)
   a:hover:focus,
   a:focus-visible {
     outline-offset: -2px;
-    background: var(--sl-color-gray-6);
+    background: color-mix(in oklab, var(--sl-color-white) 10%, transparent);
     color: var(--sl-color-white);
   }
 </style>

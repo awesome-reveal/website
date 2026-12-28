@@ -15,8 +15,8 @@
   --sl-shadow-lg: none;
 
   --hover-duration: 160ms;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
+  --radius-sm: 0.625rem;
+  --radius-md: 1.125rem;
 
   --header-button-size: 2.25rem;
   --header-icon-size: 1.25rem;
@@ -94,6 +94,29 @@
   );
 
   --grid: color-mix(in oklab, var(--ink) 5%, transparent);
+
+  /* 80% keeps gray-2 text above 4.5:1 over any card that passes under the glass. */
+  --glass-opacity: 80%;
+  --glass-bar: color-mix(
+    in oklab,
+    var(--sl-color-black) var(--glass-opacity),
+    transparent
+  );
+  --glass-menu: color-mix(
+    in oklab,
+    var(--sl-color-gray-7) var(--glass-opacity),
+    transparent
+  );
+  --glass-rim: var(--sl-color-hairline-light);
+  --glass-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 90%),
+    inset 0 -1px 0 color-mix(in oklab, var(--marker) 45%, transparent),
+    0 8px 24px color-mix(in oklab, var(--ink) 12%, transparent);
+  --edge-light:
+    inset 0 1.5px 0 rgb(255 255 255 / 40%), inset 0 -1.5px 0 rgb(0 0 0 / 10%);
+  --card-shadow:
+    var(--edge-light),
+    0 6px 14px color-mix(in oklab, var(--ink) 16%, transparent);
 }
 
 /* Each tint keeps the hue of its color. A mix of a warm color into ink goes gray. */
@@ -154,6 +177,12 @@
     --backdrop-opacity: 70%;
 
     --grid: color-mix(in oklab, var(--pencil) 7%, transparent);
+
+    --glass-rim: rgb(255 225 150 / 30%);
+    --glass-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 30%),
+      inset 0 -1px 0 rgb(255 200 90 / 28%), 0 8px 24px rgb(8 9 24 / 40%);
+    --card-shadow: var(--edge-light), 0 6px 14px rgb(8 9 24 / 40%);
   }
 }
 
@@ -162,7 +191,33 @@
   :root:root {
     --sl-color-hairline-light: var(--sl-color-gray-3);
     --sl-color-hairline: var(--sl-color-gray-4);
+    --glass-rim: var(--sl-color-hairline-light);
   }
+}
+
+@media (prefers-reduced-transparency: reduce),
+  (prefers-contrast: more),
+  (forced-colors: active) {
+  :root {
+    --glass-opacity: 100%;
+  }
+}
+
+header.header,
+mobile-starlight-toc nav,
+.glass {
+  backdrop-filter: blur(14px) saturate(1.5);
+}
+
+header.header,
+mobile-starlight-toc nav {
+  background-color: var(--glass-bar);
+}
+
+.glass {
+  border: 1px solid var(--glass-rim);
+  background-color: var(--glass-menu);
+  box-shadow: var(--glass-shadow);
 }
 
 :root[data-has-hero] {
@@ -369,6 +424,10 @@ code:not(pre *, .sl-markdown-content *) {
     font-size: 1.5rem;
   }
 
+  &.primary {
+    box-shadow: var(--edge-light);
+  }
+
   &.secondary {
     outline-offset: -1px;
     transition:
@@ -503,6 +562,11 @@ starlight-tabs {
 }
 
 mobile-starlight-toc {
+  /* The glass of the nav is also behind the open list. */
+  .dropdown {
+    background-color: transparent;
+  }
+
   .toggle {
     border-color: var(--sl-color-hairline-light);
     border-radius: 999px;

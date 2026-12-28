@@ -129,6 +129,7 @@ const code = `<Reveal when={saved} hidden={!saved}>
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
     background-color: var(--marker);
+    box-shadow: var(--card-shadow);
     color: var(--ink);
     font-weight: 700;
 
@@ -160,6 +161,7 @@ const code = `<Reveal when={saved} hidden={!saved}>
   .save {
     border: 1px solid transparent;
     background-color: var(--marker);
+    box-shadow: var(--edge-light);
     color: var(--ink);
     outline-offset: 2px;
   }
@@ -182,6 +184,7 @@ const code = `<Reveal when={saved} hidden={!saved}>
   button[aria-disabled="true"] {
     border: 1px dashed var(--sl-color-hairline-light);
     background-color: transparent;
+    box-shadow: none;
     color: var(--sl-color-gray-3);
     cursor: default;
   }
