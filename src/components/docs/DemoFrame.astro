@@ -114,8 +114,6 @@ const inFeed = !hasStarlightRoute(Astro.locals);
     container: demo / inline-size;
     margin-block: var(--space-6);
     border-radius: var(--radius-md);
-    /* With overflow: hidden, WebKit does not paint the fade of an inline child. */
-    clip-path: inset(0 round var(--radius-md));
     background-color: var(--surface-card);
   }
 
@@ -124,6 +122,8 @@ const inFeed = !hasStarlightRoute(Astro.locals);
     place-items: center;
     min-block-size: 15rem;
     padding: var(--space-8) var(--space-4);
+    /* With overflow: hidden, WebKit does not paint the fade of an inline child. */
+    clip-path: inset(0 round var(--radius-md) var(--radius-md) 0 0);
   }
 
   /* All choices share one grid cell, so the frame keeps the size of the largest one when the choice changes. */

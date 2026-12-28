@@ -3,7 +3,7 @@
   --paper: #eef0f7;
   --pencil: #9fd3e6;
   --marker: #ffd23f;
-  --surface-card: color-mix(in oklab, var(--sl-color-gray-6) 70%, transparent);
+  --surface-card: color-mix(in oklab, var(--glass-fill) 70%, transparent);
 
   --sl-font: var(--font-hanken);
   --sl-font-mono: var(--font-jetbrains);
@@ -95,8 +95,9 @@
 
   --grid: color-mix(in oklab, var(--ink) 5%, transparent);
 
-  /* 80% keeps gray-2 text above 4.5:1 over any card that passes under the glass. */
-  --glass-opacity: 80%;
+  --glass-fill: white;
+  /* A lower value puts gray-2 text below 4.5:1 over a card. */
+  --glass-opacity: 82%;
   --glass-bar: color-mix(
     in oklab,
     var(--sl-color-black) var(--glass-opacity),
@@ -104,13 +105,13 @@
   );
   --glass-menu: color-mix(
     in oklab,
-    var(--sl-color-gray-7) var(--glass-opacity),
+    var(--glass-fill) var(--glass-opacity),
     transparent
   );
   --glass-rim: linear-gradient(
     in oklab,
-    color-mix(in oklab, var(--ink) 14%, transparent) 60%,
-    color-mix(in oklab, var(--marker) 75%, transparent)
+    color-mix(in oklab, var(--ink) 14%, transparent),
+    color-mix(in oklab, var(--ink) 22%, transparent)
   );
   --glass-shadow: 0 8px 24px color-mix(in oklab, var(--ink) 12%, transparent);
   --edge-light:
@@ -179,6 +180,7 @@
 
     --grid: color-mix(in oklab, var(--pencil) 7%, transparent);
 
+    --glass-fill: var(--sl-color-gray-6);
     --glass-rim: linear-gradient(
       in oklab,
       rgb(255 255 255 / 40%),
@@ -203,14 +205,15 @@
   (prefers-contrast: more),
   (forced-colors: active) {
   :root {
-    --surface-card: var(--sl-color-gray-6);
+    --surface-card: var(--glass-fill);
     --glass-opacity: 100%;
   }
 }
 
-/* Without the blur, sharp page text shows through the glass. */
+/* Without the blur, sharp text shows through. */
 @supports not (backdrop-filter: blur(1px)) {
   :root {
+    --surface-card: var(--glass-fill);
     --glass-opacity: 100%;
   }
 }
@@ -226,7 +229,7 @@ mobile-starlight-toc nav {
   background-color: var(--glass-bar);
 }
 
-/* No specificity, so a component can set its own position and fill. */
+/* :where() lets a component set its own position and fill. */
 :where(.glass) {
   position: relative;
   background-color: var(--glass-menu);
@@ -237,7 +240,7 @@ mobile-starlight-toc nav {
   }
 }
 
-/* A border cannot have a gradient and round corners, so the mask keeps only the 1px padding of this layer. */
+/* A gradient border ignores border-radius, so a mask cuts the rim. */
 :where(.glass)::after {
   content: "";
   position: absolute;
@@ -589,7 +592,7 @@ starlight-tabs {
 }
 
 mobile-starlight-toc {
-  /* The glass of the nav is also behind the open list. */
+  /* The nav behind the open list is already glass. */
   .dropdown {
     border-inline: 0;
     background-color: transparent;
