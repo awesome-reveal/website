@@ -4,6 +4,7 @@ import {
 } from "astro:assets";
 import { createHash } from "node:crypto";
 import { measure, render } from "takumi-js";
+import logo from "../assets/logo.svg?raw";
 
 export type OgCard =
   | { layout: "hero"; label: string; title: string; tagline: string }
@@ -25,7 +26,7 @@ const fontFamilies = [
   { name: "JetBrains Mono", cssVariable: "--font-jetbrains" },
 ] as const;
 
-const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="72 152 368 208"><g fill="#ffd23f"><circle cx="176" cy="256" r="104" opacity=".25"/><circle cx="256" cy="256" r="104" opacity=".5"/><circle cx="336" cy="256" r="104"/></g></svg>`;
+const mark = logo.replaceAll("currentColor", "#ffd23f");
 
 // The tokens copy src/styles/theme.css.
 const css = `
@@ -107,8 +108,8 @@ const css = `
   .mark {
     position: absolute;
     top: 50%;
-    right: -150px;
-    width: 420px;
+    right: 64px;
+    width: 240px;
     translate: 0 -50%;
   }
 
@@ -118,8 +119,7 @@ const css = `
   }
 
   .hero .mark {
-    right: -110px;
-    width: 520px;
+    width: 300px;
   }
 `;
 

@@ -60,6 +60,7 @@ export default defineConfig({
   ],
   integrations: [
     starlight({
+      favicon: "/favicon.png",
       plugins: [
         starlightHeadingBadges(),
         starlightLinksValidator(),
@@ -178,6 +179,14 @@ export default defineConfig({
             name: "robots",
             content: "max-image-preview:large, max-snippet:-1",
           },
+        },
+        {
+          tag: "link",
+          attrs: { rel: "icon", sizes: "16x16", href: "/favicon-16.png" },
+        },
+        {
+          tag: "link",
+          attrs: { rel: "icon", sizes: "32x32", href: "/favicon-32.png" },
         },
         {
           tag: "link",
