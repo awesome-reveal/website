@@ -21,7 +21,7 @@ const label = {
 } as const;
 ---
 
-<div class:list={["showcase", className]} data-markdown-ignore>
+<div class:list={["showcase", "glass", className]} data-markdown-ignore>
   <div class="bar">
     <span class="dots">
       <span></span>
@@ -114,7 +114,6 @@ const label = {
   .showcase {
     container: showcase / inline-size;
     overflow: hidden;
-    border: 1px solid var(--sl-color-hairline-light);
     border-radius: var(--radius-md);
     background-color: var(--surface-card);
   }

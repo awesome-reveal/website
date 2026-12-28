@@ -27,7 +27,7 @@ import Search from "@lucide/astro/icons/search";
     interval={100}
     threshold={0.2}
   >
-    <li>
+    <li class="glass">
       <span class="icon">
         <Search />
       </span>
@@ -37,7 +37,7 @@ import Search from "@lucide/astro/icons/search";
         HTML before any animation plays.
       </p>
     </li>
-    <li>
+    <li class="glass">
       <span class="icon">
         <EyeOff />
       </span>
@@ -48,7 +48,7 @@ import Search from "@lucide/astro/icons/search";
         seconds.
       </p>
     </li>
-    <li>
+    <li class="glass">
       <span class="icon">
         <CirclePause />
       </span>
@@ -58,7 +58,7 @@ import Search from "@lucide/astro/icons/search";
         once, with no animation.
       </p>
     </li>
-    <li>
+    <li class="glass">
       <span class="icon">
         <Gauge />
       </span>
@@ -128,6 +128,20 @@ import Search from "@lucide/astro/icons/search";
     background-color: var(--pencil);
   }
 
+  /* A narrow list has no cards. */
+  @media (max-width: 35.99rem) {
+    li {
+      border: 0;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+
+      &::after {
+        content: none;
+      }
+    }
+  }
+
   @media (min-width: 36rem) {
     .points {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -139,7 +153,6 @@ import Search from "@lucide/astro/icons/search";
       flex-direction: column;
       gap: var(--space-2);
       padding: var(--space-5);
-      border: 1px solid var(--sl-color-hairline-light);
       border-radius: var(--radius-md);
       background-color: var(--surface-card);
     }

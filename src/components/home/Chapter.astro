@@ -49,7 +49,7 @@ const hasToolbar = control || replay || Astro.slots.has("controls");
       <slot />
     </div>
   </Cascade>
-  <div class="stage" data-markdown-ignore>
+  <div class="stage glass" data-markdown-ignore>
     <div class="demo">
       <slot name="stage" />
     </div>
@@ -179,7 +179,6 @@ const hasToolbar = control || replay || Astro.slots.has("controls");
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid var(--sl-color-hairline-light);
     border-radius: var(--radius-md);
     background-color: var(--surface-card);
   }
