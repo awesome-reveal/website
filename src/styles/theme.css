@@ -203,6 +203,13 @@
   }
 }
 
+/* Without the blur, sharp page text shows through the glass. */
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --glass-opacity: 100%;
+  }
+}
+
 header.header,
 mobile-starlight-toc nav,
 .glass {
