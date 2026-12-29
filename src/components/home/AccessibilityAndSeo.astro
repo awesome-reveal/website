@@ -27,7 +27,7 @@ import Search from "@lucide/astro/icons/search";
     interval={100}
     threshold={0.2}
   >
-    <li>
+    <li class="glass">
       <span class="icon">
         <Search />
       </span>
@@ -37,7 +37,7 @@ import Search from "@lucide/astro/icons/search";
         HTML before any animation plays.
       </p>
     </li>
-    <li>
+    <li class="glass">
       <span class="icon">
         <EyeOff />
       </span>
@@ -48,7 +48,7 @@ import Search from "@lucide/astro/icons/search";
         seconds.
       </p>
     </li>
-    <li>
+    <li class="glass">
       <span class="icon">
         <CirclePause />
       </span>
@@ -58,7 +58,7 @@ import Search from "@lucide/astro/icons/search";
         once, with no animation.
       </p>
     </li>
-    <li>
+    <li class="glass">
       <span class="icon">
         <Gauge />
       </span>
@@ -120,11 +120,25 @@ import Search from "@lucide/astro/icons/search";
     border-radius: var(--radius-sm);
     background-color: var(--marker);
     color: var(--ink);
+    box-shadow: var(--card-shadow);
     font-size: 1.375rem;
   }
 
   li:nth-child(even) .icon {
     background-color: var(--pencil);
+  }
+
+  @media (max-width: 35.99rem) {
+    li {
+      border: 0;
+      background: none;
+      box-shadow: none;
+      backdrop-filter: none;
+
+      &::after {
+        content: none;
+      }
+    }
   }
 
   @media (min-width: 36rem) {
@@ -138,7 +152,6 @@ import Search from "@lucide/astro/icons/search";
       flex-direction: column;
       gap: var(--space-2);
       padding: var(--space-5);
-      border: 1px solid var(--sl-color-hairline-light);
       border-radius: var(--radius-md);
       background-color: var(--surface-card);
     }

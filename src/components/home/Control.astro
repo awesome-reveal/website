@@ -87,7 +87,7 @@ const code = `<Reveal when={saved} hidden={!saved}>
     display: grid;
     width: min(100%, 22rem);
     padding: var(--space-6) var(--space-5) var(--space-20);
-    border: 1px solid var(--sl-color-hairline-light);
+    border: var(--border-width) solid var(--sl-color-hairline-light);
     border-radius: var(--radius-md);
     background-color: var(--sl-color-black);
   }
@@ -99,7 +99,7 @@ const code = `<Reveal when={saved} hidden={!saved}>
 
   /* Forced colors remove the background, so the outline keeps the line visible. */
   .line {
-    outline: 1px solid transparent;
+    outline: var(--border-width) solid transparent;
     block-size: 0.6rem;
     border-radius: 999px;
     background-color: var(--sl-color-gray-5);
@@ -126,9 +126,10 @@ const code = `<Reveal when={saved} hidden={!saved}>
     justify-content: center;
     gap: var(--space-2);
     padding: var(--space-3) var(--space-4);
-    border: 1px solid transparent;
+    border: var(--border-width) solid transparent;
     border-radius: var(--radius-sm);
     background-color: var(--marker);
+    box-shadow: var(--card-shadow);
     color: var(--ink);
     font-weight: 700;
 
@@ -158,17 +159,23 @@ const code = `<Reveal when={saved} hidden={!saved}>
   }
 
   .save {
-    border: 1px solid transparent;
+    border: var(--border-width) solid transparent;
     background-color: var(--marker);
     color: var(--ink);
     outline-offset: 2px;
+
+    @media (hover: hover) {
+      &:not([aria-disabled="true"]):hover {
+        border-color: var(--ink);
+      }
+    }
   }
 
   .undo {
-    border: 1px solid var(--sl-color-hairline-light);
+    border: var(--border-width) solid var(--sl-color-hairline-light);
     background-color: var(--sl-color-black);
     color: var(--sl-color-gray-2);
-    outline-offset: -1px;
+    outline-offset: 2px;
 
     @media (hover: hover) {
       &:not([aria-disabled="true"]):hover {
@@ -180,7 +187,7 @@ const code = `<Reveal when={saved} hidden={!saved}>
 
   /* Not `disabled`: the button keeps the focus, so the keyboard stays on the control. */
   button[aria-disabled="true"] {
-    border: 1px dashed var(--sl-color-hairline-light);
+    border: var(--border-width) dashed var(--sl-color-hairline-light);
     background-color: transparent;
     color: var(--sl-color-gray-3);
     cursor: default;

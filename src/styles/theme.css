@@ -3,7 +3,7 @@
   --paper: #eef0f7;
   --pencil: #9fd3e6;
   --marker: #ffd23f;
-  --surface-card: color-mix(in oklab, var(--sl-color-gray-6) 70%, transparent);
+  --surface-card: color-mix(in oklab, var(--glass-fill) 70%, transparent);
 
   --sl-font: var(--font-hanken);
   --sl-font-mono: var(--font-jetbrains);
@@ -15,8 +15,10 @@
   --sl-shadow-lg: none;
 
   --hover-duration: 160ms;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --radius-sm: 0.625rem;
+  --radius-md: 1.125rem;
 
   --header-button-size: 2.25rem;
   --header-icon-size: 1.25rem;
@@ -94,6 +96,31 @@
   );
 
   --grid: color-mix(in oklab, var(--ink) 5%, transparent);
+
+  --glass-fill: white;
+  /* A lower value puts gray-2 text below 4.5:1 over a card. */
+  --glass-opacity: 82%;
+  --glass-bar: color-mix(
+    in oklab,
+    var(--sl-color-black) var(--glass-opacity),
+    transparent
+  );
+  --glass-menu: color-mix(
+    in oklab,
+    var(--glass-fill) var(--glass-opacity),
+    transparent
+  );
+  --glass-rim: linear-gradient(
+    in oklab,
+    color-mix(in oklab, var(--ink) 14%, transparent),
+    color-mix(in oklab, var(--ink) 22%, transparent)
+  );
+  --glass-shadow: 0 8px 24px color-mix(in oklab, var(--ink) 12%, transparent);
+  --edge-light:
+    inset 0 1.5px 0 rgb(255 255 255 / 40%), inset 0 -1.5px 0 rgb(0 0 0 / 10%);
+  --card-shadow:
+    var(--edge-light),
+    0 6px 14px color-mix(in oklab, var(--ink) 16%, transparent);
 }
 
 /* Each tint keeps the hue of its color. A mix of a warm color into ink goes gray. */
@@ -154,6 +181,16 @@
     --backdrop-opacity: 70%;
 
     --grid: color-mix(in oklab, var(--pencil) 7%, transparent);
+
+    --glass-fill: var(--sl-color-gray-6);
+    --glass-rim: linear-gradient(
+      in oklab,
+      rgb(255 255 255 / 40%),
+      rgb(255 255 255 / 12%) 40%,
+      rgb(255 210 120 / 40%)
+    );
+    --glass-shadow: 0 8px 24px rgb(8 9 24 / 40%);
+    --card-shadow: var(--edge-light), 0 6px 14px rgb(8 9 24 / 40%);
   }
 }
 
@@ -162,7 +199,61 @@
   :root:root {
     --sl-color-hairline-light: var(--sl-color-gray-3);
     --sl-color-hairline: var(--sl-color-gray-4);
+    --glass-rim: var(--sl-color-hairline-light);
   }
+}
+
+@media (prefers-reduced-transparency: reduce),
+  (prefers-contrast: more),
+  (forced-colors: active) {
+  :root {
+    --surface-card: var(--glass-fill);
+    --glass-opacity: 100%;
+  }
+}
+
+/* Without the blur, sharp text shows through. */
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --surface-card: var(--glass-fill);
+    --glass-opacity: 100%;
+  }
+}
+
+header.header,
+mobile-starlight-toc nav,
+:where(.glass) {
+  backdrop-filter: blur(14px) saturate(1.5);
+}
+
+header.header,
+mobile-starlight-toc nav {
+  background-color: var(--glass-bar);
+}
+
+/* :where() lets a component set its own position and fill. */
+:where(.glass) {
+  position: relative;
+  background-color: var(--glass-menu);
+  box-shadow: var(--glass-shadow);
+
+  @media (forced-colors: active) {
+    border: var(--border-width) solid;
+  }
+}
+
+/* A gradient border ignores border-radius, so a mask cuts the rim. */
+:where(.glass)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: var(--border-width);
+  border-radius: inherit;
+  background: var(--glass-rim);
+  mask:
+    linear-gradient(black 0 0) content-box exclude,
+    linear-gradient(black 0 0);
+  pointer-events: none;
 }
 
 :root[data-has-hero] {
@@ -234,9 +325,9 @@
 
 /* Only the ring is set, so the inside offsets of Starlight still keep it unclipped in scroll containers.
    `:root` outweighs the unlayered `outline: revert` of the Pagefind reset.
-   A control with a 1px border sets `outline-offset: -1px`: the ring covers the border, so it stays 2px wide. */
+   The ring is wider than `--border-width` and sits outside the border with an offset, so focus does not read as a thicker border. */
 :root :focus-visible {
-  outline: 2px solid var(--sl-color-text-accent);
+  outline: var(--focus-ring-width) solid var(--sl-color-text-accent);
 }
 
 /* The search modal and the mobile menu set `overflow: hidden` on body, which removes the scrollbar and shifts the layout. */
@@ -337,7 +428,7 @@
 }
 
 .starlight-aside {
-  border: 1px solid var(--sl-color-hairline-light);
+  border: var(--border-width) solid var(--sl-color-hairline-light);
   border-inline-start: 0.25rem solid var(--sl-color-asides-border);
   border-radius: var(--radius-md);
   background-color: var(--sl-color-gray-6);
@@ -351,7 +442,7 @@ code:not(pre *, .sl-markdown-content *) {
 .pagination-links a {
   border-color: var(--sl-color-hairline-light);
   border-radius: var(--radius-md);
-  outline-offset: -1px;
+  outline-offset: 2px;
   transition: border-color var(--hover-duration) ease;
 
   &:hover {
@@ -370,7 +461,7 @@ code:not(pre *, .sl-markdown-content *) {
   }
 
   &.secondary {
-    outline-offset: -1px;
+    border-color: var(--sl-color-hairline-light);
     transition:
       translate var(--hover-duration) ease,
       border-color var(--hover-duration) ease;
@@ -404,7 +495,7 @@ starlight-tabs {
   }
 
   [role="tablist"] {
-    border-bottom-width: 1px;
+    border-bottom-width: var(--border-width);
     border-color: var(--sl-color-hairline-light);
   }
 
@@ -414,7 +505,8 @@ starlight-tabs {
 }
 
 .expressive-code pre {
-  outline-offset: -1px;
+  /* The code frame clips an outside ring, so keep this one inside the pre. */
+  outline-offset: -2px;
 }
 
 .expressive-code .copy {
@@ -425,7 +517,7 @@ starlight-tabs {
 
   button {
     border-radius: var(--radius-sm);
-    outline-offset: -1px;
+    outline-offset: 2px;
 
     &:is(:hover, :focus-visible)::after {
       background-color: var(--sl-color-text-accent);
@@ -484,11 +576,11 @@ starlight-tabs {
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid var(--sl-color-hairline-light);
+  border: var(--border-width) solid var(--sl-color-hairline-light);
   font-size: var(--header-icon-size);
   background-color: var(--sl-color-bg-nav);
   color: var(--sl-color-white);
-  outline-offset: -1px;
+  outline-offset: 2px;
   transition: border-color var(--hover-duration) ease;
 
   @media (hover: hover) {
@@ -503,6 +595,12 @@ starlight-tabs {
 }
 
 mobile-starlight-toc {
+  /* The nav behind the open list is already glass. */
+  .dropdown {
+    border-inline: 0;
+    background-color: transparent;
+  }
+
   .toggle {
     border-color: var(--sl-color-hairline-light);
     border-radius: 999px;

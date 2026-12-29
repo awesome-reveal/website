@@ -45,7 +45,7 @@ const inFeed = !hasStarlightRoute(Astro.locals);
   </p>
 ) : (
   <div class="demo-frame">
-    <figure class="not-content" aria-label={title} data-markdown-ignore>
+    <figure class="not-content glass" aria-label={title} data-markdown-ignore>
       <div class="stage">
         <slot />
       </div>
@@ -113,10 +113,7 @@ const inFeed = !hasStarlightRoute(Astro.locals);
   figure {
     container: demo / inline-size;
     margin-block: var(--space-6);
-    border: 1px solid var(--sl-color-hairline-light);
     border-radius: var(--radius-md);
-    /* With overflow: hidden, WebKit does not paint the fade of an inline child. */
-    clip-path: inset(0 round var(--radius-md));
     background-color: var(--surface-card);
   }
 
@@ -125,6 +122,8 @@ const inFeed = !hasStarlightRoute(Astro.locals);
     place-items: center;
     min-block-size: 15rem;
     padding: var(--space-8) var(--space-4);
+    /* With overflow: hidden, WebKit does not paint the fade of an inline child. */
+    clip-path: inset(0 round var(--radius-md) var(--radius-md) 0 0);
   }
 
   /* All choices share one grid cell, so the frame keeps the size of the largest one when the choice changes. */
@@ -144,9 +143,10 @@ const inFeed = !hasStarlightRoute(Astro.locals);
     gap: var(--space-2);
     border-radius: var(--radius-md);
     /* Forced colors remove the background, so the outline keeps the tile visible. */
-    outline: 1px solid transparent;
+    outline: var(--border-width) solid transparent;
     background-color: var(--marker);
     color: var(--ink);
+    box-shadow: var(--card-shadow);
     font-family: var(--sl-font-mono);
     font-size: var(--sl-text-sm);
     font-weight: 700;
@@ -158,7 +158,7 @@ const inFeed = !hasStarlightRoute(Astro.locals);
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-3);
-    border-block-start: 1px solid var(--sl-color-hairline-light);
+    border-block-start: var(--border-width) solid var(--sl-color-hairline-light);
     --option-size: 2.25rem;
     /* The options with their padding and border. */
     --control-size: calc(var(--option-size) + 2 * var(--space-1) + 2px);
@@ -185,7 +185,7 @@ const inFeed = !hasStarlightRoute(Astro.locals);
     display: none;
     margin: 0;
     padding: var(--space-3);
-    border-block-start: 1px solid var(--sl-color-hairline-light);
+    border-block-start: var(--border-width) solid var(--sl-color-hairline-light);
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-sm);
   }
