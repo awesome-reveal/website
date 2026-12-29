@@ -218,7 +218,7 @@ const hasToolbar = control || replay || Astro.slots.has("controls");
     align-items: center;
     gap: var(--space-3) var(--space-4);
     padding: var(--space-3);
-    border-block-start: 1px solid var(--sl-color-hairline-light);
+    border-block-start: var(--border-width) solid var(--sl-color-hairline-light);
     --option-size: 2.25rem;
     /* The options with their padding and border. */
     --control-size: calc(var(--option-size) + 2 * var(--space-1) + 2px);
@@ -244,7 +244,7 @@ const hasToolbar = control || replay || Astro.slots.has("controls");
   .motion-note {
     display: none;
     padding: var(--space-3);
-    border-block-start: 1px solid var(--sl-color-hairline-light);
+    border-block-start: var(--border-width) solid var(--sl-color-hairline-light);
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-sm);
   }

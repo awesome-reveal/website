@@ -308,7 +308,7 @@ import ArrowUp from "@lucide/astro/icons/arrow-up";
   }
 
   ol :global(a:focus-visible::before) {
-    outline: 2px solid var(--sl-color-text-accent);
+    outline: var(--focus-ring-width) solid var(--sl-color-text-accent);
     outline-offset: 2px;
   }
 
@@ -347,13 +347,13 @@ import ArrowUp from "@lucide/astro/icons/arrow-up";
     min-inline-size: 1.5rem;
     min-block-size: 1.5rem;
     padding: 0;
-    border: 1px solid var(--sl-color-hairline-light);
+    border: var(--border-width) solid var(--sl-color-hairline-light);
     border-radius: var(--radius-sm);
     background-color: var(--sl-color-bg);
     color: var(--sl-color-gray-3);
     font-size: var(--sl-text-xs);
     cursor: pointer;
-    outline-offset: -1px;
+    outline-offset: 2px;
     transition:
       color var(--hover-duration) ease,
       border-color var(--hover-duration) ease;

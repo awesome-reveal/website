@@ -72,14 +72,14 @@ const { id, title } = Astro.props;
   .toggle {
     min-block-size: 2.75rem;
     padding: var(--space-2) var(--space-4);
-    border: 1px solid var(--sl-color-hairline-light);
+    border: var(--border-width) solid var(--sl-color-hairline-light);
     border-radius: 999px;
     background-color: var(--sl-color-black);
     color: var(--sl-color-white);
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-    outline-offset: -1px;
+    outline-offset: 2px;
     transition: border-color var(--hover-duration) ease;
 
     @media (hover: hover) {

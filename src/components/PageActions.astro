@@ -97,7 +97,7 @@ const askLinks = isArchived(id)
     box-sizing: border-box;
     height: 1.875rem;
     padding: 0 var(--space-3);
-    border: 1px solid var(--sl-color-hairline-light);
+    border: var(--border-width) solid var(--sl-color-hairline-light);
     background: none;
     color: var(--sl-color-gray-2);
     font: inherit;
@@ -105,7 +105,8 @@ const askLinks = isArchived(id)
     font-weight: 600;
     line-height: 1.4;
     cursor: pointer;
-    outline-offset: -1px;
+    /* The halves share a border, so an outside ring would overlap the sibling. */
+    outline-offset: -3px;
     transition:
       border-color var(--hover-duration) ease,
       color var(--hover-duration) ease;
@@ -116,7 +117,7 @@ const askLinks = isArchived(id)
   }
   /* The halves overlap by one border, and the active half sits on top to show its whole outline. */
   .more {
-    margin-inline-start: -1px;
+    margin-inline-start: calc(-1 * var(--border-width));
     padding-inline: var(--space-2) var(--space-3);
     border-radius: 0 999px 999px 0;
   }

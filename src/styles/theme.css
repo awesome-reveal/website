@@ -15,6 +15,8 @@
   --sl-shadow-lg: none;
 
   --hover-duration: 160ms;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
   --radius-sm: 0.625rem;
   --radius-md: 1.125rem;
 
@@ -236,7 +238,7 @@ mobile-starlight-toc nav {
   box-shadow: var(--glass-shadow);
 
   @media (forced-colors: active) {
-    border: 1px solid;
+    border: var(--border-width) solid;
   }
 }
 
@@ -245,7 +247,7 @@ mobile-starlight-toc nav {
   content: "";
   position: absolute;
   inset: 0;
-  padding: 1px;
+  padding: var(--border-width);
   border-radius: inherit;
   background: var(--glass-rim);
   mask:
@@ -323,9 +325,9 @@ mobile-starlight-toc nav {
 
 /* Only the ring is set, so the inside offsets of Starlight still keep it unclipped in scroll containers.
    `:root` outweighs the unlayered `outline: revert` of the Pagefind reset.
-   A control with a 1px border sets `outline-offset: -1px`: the ring covers the border, so it stays 2px wide. */
+   The ring is wider than `--border-width` and sits outside the border with an offset, so focus does not read as a thicker border. */
 :root :focus-visible {
-  outline: 2px solid var(--sl-color-text-accent);
+  outline: var(--focus-ring-width) solid var(--sl-color-text-accent);
 }
 
 /* The search modal and the mobile menu set `overflow: hidden` on body, which removes the scrollbar and shifts the layout. */
@@ -426,7 +428,7 @@ mobile-starlight-toc nav {
 }
 
 .starlight-aside {
-  border: 1px solid var(--sl-color-hairline-light);
+  border: var(--border-width) solid var(--sl-color-hairline-light);
   border-inline-start: 0.25rem solid var(--sl-color-asides-border);
   border-radius: var(--radius-md);
   background-color: var(--sl-color-gray-6);
@@ -440,7 +442,7 @@ code:not(pre *, .sl-markdown-content *) {
 .pagination-links a {
   border-color: var(--sl-color-hairline-light);
   border-radius: var(--radius-md);
-  outline-offset: -1px;
+  outline-offset: 2px;
   transition: border-color var(--hover-duration) ease;
 
   &:hover {
@@ -459,7 +461,7 @@ code:not(pre *, .sl-markdown-content *) {
   }
 
   &.secondary {
-    outline-offset: -1px;
+    border-color: var(--sl-color-hairline-light);
     transition:
       translate var(--hover-duration) ease,
       border-color var(--hover-duration) ease;
@@ -493,7 +495,7 @@ starlight-tabs {
   }
 
   [role="tablist"] {
-    border-bottom-width: 1px;
+    border-bottom-width: var(--border-width);
     border-color: var(--sl-color-hairline-light);
   }
 
@@ -503,7 +505,8 @@ starlight-tabs {
 }
 
 .expressive-code pre {
-  outline-offset: -1px;
+  /* The code frame clips an outside ring, so keep this one inside the pre. */
+  outline-offset: -2px;
 }
 
 .expressive-code .copy {
@@ -514,7 +517,7 @@ starlight-tabs {
 
   button {
     border-radius: var(--radius-sm);
-    outline-offset: -1px;
+    outline-offset: 2px;
 
     &:is(:hover, :focus-visible)::after {
       background-color: var(--sl-color-text-accent);
@@ -573,11 +576,11 @@ starlight-tabs {
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid var(--sl-color-hairline-light);
+  border: var(--border-width) solid var(--sl-color-hairline-light);
   font-size: var(--header-icon-size);
   background-color: var(--sl-color-bg-nav);
   color: var(--sl-color-white);
-  outline-offset: -1px;
+  outline-offset: 2px;
   transition: border-color var(--hover-duration) ease;
 
   @media (hover: hover) {

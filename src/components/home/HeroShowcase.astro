@@ -125,7 +125,7 @@ const label = {
     min-block-size: 3rem;
     padding-block: var(--space-2);
     padding-inline: var(--space-3);
-    border-block-end: 1px solid var(--sl-color-hairline-light);
+    border-block-end: var(--border-width) solid var(--sl-color-hairline-light);
     --control-size: 2rem;
   }
 
@@ -153,7 +153,7 @@ const label = {
     justify-self: start;
     padding-block: 0.25em;
     padding-inline: 0.75em;
-    border: 1px solid var(--sl-color-hairline);
+    border: var(--border-width) solid var(--sl-color-hairline);
     border-radius: 999px;
     color: var(--sl-color-text-accent);
     font-size: var(--sl-text-xs);
@@ -196,6 +196,7 @@ const label = {
     padding: var(--space-5) var(--space-4);
     border-radius: var(--radius-sm);
     background-color: var(--pencil);
+    box-shadow: var(--card-shadow);
   }
 
   .headline span {
@@ -226,6 +227,12 @@ const label = {
     border-radius: var(--radius-sm);
   }
 
+  .tiles .marker,
+  .tiles .ink,
+  .tiles .pencil {
+    box-shadow: var(--card-shadow);
+  }
+
   .tiles .marker {
     background-color: var(--marker);
   }
@@ -253,6 +260,7 @@ const label = {
     block-size: 2.75rem;
     border-radius: var(--radius-sm);
     background-color: var(--marker);
+    box-shadow: var(--card-shadow);
     transform-origin: 50% 0;
   }
 
@@ -264,7 +272,7 @@ const label = {
   .dots span,
   .page span,
   .headline {
-    outline: 1px solid transparent;
+    outline: var(--border-width) solid transparent;
   }
 
   /* The `1fr` row gives the extra height of the 16:9 frame to the headline. */
